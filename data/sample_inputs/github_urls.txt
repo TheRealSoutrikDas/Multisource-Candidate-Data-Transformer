@@ -1,0 +1,6 @@
+# One GitHub profile URL per line. Lines starting with # are ignored.
+# These are real public profiles used as fixtures for the pipeline.
+https://github.com/torvalds
+https://github.com/yyx990803
+https://github.com/TheRealSoutrikDas
+https:///github.com/Arnab-Cloud

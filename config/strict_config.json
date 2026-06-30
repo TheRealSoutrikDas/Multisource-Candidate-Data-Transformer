@@ -1,0 +1,16 @@
+{
+  "fields": [
+    { "path": "candidate_id", "from": "candidate_id", "type": "string", "required": true },
+    { "path": "name", "from": "full_name", "type": "string", "required": true },
+    { "path": "email", "from": "emails[0]", "type": "string", "required": true },
+    { "path": "phone", "from": "phones[0]", "type": "string", "normalize": "E164" },
+    { "path": "current_company", "from": "experience[0].company", "type": "string" },
+    { "path": "current_title", "from": "experience[0].title", "type": "string" },
+    { "path": "top_skills", "from": "skills[].name", "type": "string[]", "normalize": "canonical" },
+    { "path": "github", "from": "links.github", "type": "string" },
+    { "path": "linkedin", "from": "links.linkedin", "type": "string" }
+  ],
+  "include_confidence": true,
+  "include_provenance": true,
+  "on_missing": "error"
+}

@@ -1,0 +1,140 @@
+<svg viewBox="0 0 1180 530" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8f98"/>
+    </marker>
+    <marker id="arrowDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8f98"/>
+    </marker>
+  </defs>
+
+  <style>
+    .stage-title { font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
+    .stage-sub   { font-size: 10.5px; font-weight: 600; fill: #6b7178; letter-spacing: 0.6px; text-transform: uppercase; }
+    .stage-item  { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11px; fill: #3a3d42; }
+    .stage-note  { font-size: 10.5px; fill: #5b6066; }
+    .src-label   { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; fill: #3a3d42; }
+    .out-label   { font-size: 12.5px; font-weight: 700; }
+    .out-sub     { font-size: 10px; }
+    .flow-line   { stroke: #8a8f98; stroke-width: 1.4; fill: none; }
+    .arrowhead   { fill: #8a8f98; }
+  </style>
+
+  <!-- ===================== INPUT SOURCES ===================== -->
+  <g>
+    <rect x="8" y="46" width="150" height="34" rx="7" fill="#ffffff" stroke="#d7dadd" stroke-width="1.2"/>
+    <text x="83" y="67" text-anchor="middle" class="src-label">recruiter.csv</text>
+
+    <rect x="8" y="178" width="150" height="34" rx="7" fill="#ffffff" stroke="#d7dadd" stroke-width="1.2"/>
+    <text x="83" y="199" text-anchor="middle" class="src-label">github_urls.txt</text>
+
+    <rect x="8" y="310" width="150" height="34" rx="7" fill="#ffffff" stroke="#d7dadd" stroke-width="1.2"/>
+    <text x="83" y="331" text-anchor="middle" class="src-label">resumes/</text>
+  </g>
+
+  <!-- connectors from sources to bronze -->
+  <path class="flow-line" d="M158,63 H190 V120" marker-end="url(#arrow)"/>
+  <path class="flow-line" d="M158,195 H210 V195" marker-end="url(#arrow)"/>
+  <path class="flow-line" d="M158,327 H190 V270" marker-end="url(#arrow)"/>
+
+  <!-- ===================== STAGE 1: BRONZE ===================== -->
+  <g>
+    <rect x="190" y="40" width="225" height="310" rx="12" fill="#FBF1E4" stroke="#D8B98A" stroke-width="1.4"/>
+    <text x="302" y="68" text-anchor="middle" class="stage-sub" fill="#9c7a3f">Stage 1</text>
+    <text x="302" y="90" text-anchor="middle" class="stage-title" fill="#7a5a26">Bronze · Ingest</text>
+    <line x1="216" y1="104" x2="389" y2="104" stroke="#E3C99A" stroke-width="1"/>
+
+    <text x="216" y="130" class="stage-item">RecruiterCSVIngester</text>
+    <text x="216" y="150" class="stage-item">GitHubIngester</text>
+    <text x="216" y="170" class="stage-item">ResumeIngester</text>
+
+    <text x="216" y="200" class="stage-note">Reads each source as-is and</text>
+    <text x="216" y="216" class="stage-note">attaches source metadata.</text>
+
+    <rect x="216" y="234" width="173" height="92" rx="8" fill="#ffffff" stroke="#E3C99A" stroke-width="1"/>
+    <text x="226" y="254" class="stage-note" font-weight="600" fill="#7a5a26">Isolation</text>
+    <text x="226" y="272" class="stage-note">One bad file, URL, or row</text>
+    <text x="226" y="288" class="stage-note">logs a warning and is</text>
+    <text x="226" y="304" class="stage-note">skipped — the run continues.</text>
+  </g>
+
+  <path class="flow-line" d="M415,195 H447" marker-end="url(#arrow)"/>
+
+  <!-- ===================== STAGE 2: SILVER ===================== -->
+  <g>
+    <rect x="447" y="40" width="225" height="310" rx="12" fill="#F1F2F4" stroke="#BFC4CA" stroke-width="1.4"/>
+    <text x="559" y="68" text-anchor="middle" class="stage-sub" fill="#6e747b">Stage 2</text>
+    <text x="559" y="90" text-anchor="middle" class="stage-title" fill="#3f444b">Silver · Normalize</text>
+    <line x1="473" y1="104" x2="646" y2="104" stroke="#D3D6DA" stroke-width="1"/>
+
+    <text x="473" y="130" class="stage-item">E.164 phone numbers</text>
+    <text x="473" y="150" class="stage-item">YYYY-MM dates</text>
+    <text x="473" y="170" class="stage-item">ISO-3166 country codes</text>
+    <text x="473" y="190" class="stage-item">Canonical skill names</text>
+
+    <text x="473" y="218" class="stage-note">Each source is normalized</text>
+    <text x="473" y="234" class="stage-note">independently into one shape</text>
+    <text x="473" y="250" class="stage-note">— a per-source SourceRecord.</text>
+
+    <rect x="473" y="266" width="173" height="60" rx="8" fill="#ffffff" stroke="#D3D6DA" stroke-width="1"/>
+    <text x="483" y="286" class="stage-note" font-weight="600" fill="#3f444b">Isolation</text>
+    <text x="483" y="304" class="stage-note">One bad record is dropped;</text>
+    <text x="483" y="318" class="stage-note">the rest proceed.</text>
+  </g>
+
+  <path class="flow-line" d="M672,195 H704" marker-end="url(#arrow)"/>
+
+  <!-- ===================== STAGE 3: GOLD ===================== -->
+  <g>
+    <rect x="704" y="40" width="225" height="310" rx="12" fill="#FBF6E1" stroke="#D9C674" stroke-width="1.4"/>
+    <text x="816" y="68" text-anchor="middle" class="stage-sub" fill="#917e29">Stage 3</text>
+    <text x="816" y="90" text-anchor="middle" class="stage-title" fill="#73631c">Gold · Merge</text>
+    <line x1="730" y1="104" x2="903" y2="104" stroke="#E7DBA0" stroke-width="1"/>
+
+    <text x="730" y="130" class="stage-item">cluster by email / phone /</text>
+    <text x="730" y="146" class="stage-item">github / name+link</text>
+    <text x="730" y="172" class="stage-item">field-level winner by</text>
+    <text x="730" y="188" class="stage-item">source priority</text>
+    <text x="730" y="214" class="stage-item">union multi-valued fields</text>
+
+    <rect x="730" y="234" width="173" height="92" rx="8" fill="#ffffff" stroke="#E7DBA0" stroke-width="1"/>
+    <text x="740" y="254" class="stage-note" font-weight="600" fill="#73631c">Per-field provenance</text>
+    <text x="740" y="272" class="stage-note">Every value carries source,</text>
+    <text x="740" y="288" class="stage-note">method, and confidence —</text>
+    <text x="740" y="304" class="stage-note">one bad cluster is skipped.</text>
+  </g>
+
+  <path class="flow-line" d="M929,195 H961" marker-end="url(#arrow)"/>
+
+  <!-- ===================== STAGE 4: PROJECTION ===================== -->
+  <g>
+    <rect x="961" y="40" width="211" height="310" rx="12" fill="#EAF1F8" stroke="#A9C2DA" stroke-width="1.4"/>
+    <text x="1066" y="68" text-anchor="middle" class="stage-sub" fill="#4f7299">Stage 4</text>
+    <text x="1066" y="90" text-anchor="middle" class="stage-title" fill="#345274">Projection</text>
+    <line x1="987" y1="104" x2="1147" y2="104" stroke="#C9DAEA" stroke-width="1"/>
+
+    <text x="987" y="130" class="stage-item">select · rename · re-norm</text>
+    <text x="987" y="150" class="stage-item">toggle confidence/provenance</text>
+    <text x="987" y="170" class="stage-item">on_missing: null|omit|error</text>
+
+    <text x="987" y="198" class="stage-note">Driven entirely by a runtime</text>
+    <text x="987" y="214" class="stage-note">config — no code changes</text>
+    <text x="987" y="230" class="stage-note">needed to reshape output.</text>
+
+    <rect x="987" y="248" width="159" height="78" rx="8" fill="#ffffff" stroke="#C9DAEA" stroke-width="1"/>
+    <text x="997" y="268" class="stage-note" font-weight="600" fill="#345274">Strict validation</text>
+    <text x="997" y="286" class="stage-note">JSON Schema synthesized</text>
+    <text x="997" y="302" class="stage-note">from the config, applied</text>
+    <text x="997" y="318" class="stage-note">to every output record.</text>
+  </g>
+
+  <!-- output -->
+  <path class="flow-line" d="M1066,350 V388" marker-end="url(#arrowDown)"/>
+  <rect x="966" y="396" width="200" height="44" rx="8" fill="#2A2D31"/>
+  <text x="1066" y="420" text-anchor="middle" class="out-label" fill="#ffffff">schema-valid JSON</text>
+  <text x="1066" y="433" text-anchor="middle" class="out-sub" fill="#c7c9cc">one record per candidate</text>
+
+  <!-- legend / footnote -->
+  <text x="8" y="500" class="stage-note" fill="#8a8f98">Layer names follow medallion (bronze/silver/gold) terminology for clarity of responsibility —</text>
+  <text x="8" y="516" class="stage-note" fill="#8a8f98">stages run in-memory in a single process; nothing is physically persisted between them.</text>
+</svg>

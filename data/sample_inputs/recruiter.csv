@@ -1,0 +1,7 @@
+name,email,phone,current_company,title,location,linkedin,github
+Aarav Sharma,aarav.sharma@example.com,+91 98765 43210,Google,Senior Software Engineer,"Bengaluru, KA, India",https://www.linkedin.com/in/aaravsharma,https://github.com/aaravsharma
+Priya Patel,priya.patel@example.com,+1 (415) 555-1234,Stripe,Staff Frontend Engineer,"San Francisco, CA, USA",https://www.linkedin.com/in/priyapatel,https://github.com/priyapatel
+John Smith,john.smith@example.com,+44 20 7946 0958,Monzo,Backend Engineer,"London, UK",https://www.linkedin.com/in/johnsmith,https://github.com/johnsmith
+Aarav Sharma,aarav.sharma@example.com,+91 98765 43210,Google,Senior Software Engineer,"Bengaluru, India",https://www.linkedin.com/in/aaravsharma,https://github.com/aaravsharma
+,, ,,,,
+Invalid Row,not-an-email,abc-def,Acme,,,

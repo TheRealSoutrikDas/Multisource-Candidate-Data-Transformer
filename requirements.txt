@@ -1,0 +1,18 @@
+# Multi-Source Candidate Data Transformer — runtime dependencies
+# Tested on Python 3.12+. See README for install/run steps.
+
+# Phone number parsing / E.164 normalization
+phonenumbers>=8.13.0
+
+# JSON Schema validation for projection output
+jsonschema>=4.20.0
+
+# Resume parsing (PDF + DOCX)
+pdfplumber>=0.10.0
+python-docx>=1.1.0
+
+# HTTP client for GitHub REST API
+requests>=2.31.0
+
+# Canonical-record data models + validation
+pydantic>=2.5.0
